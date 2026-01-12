@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 1st Anniversary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+
+    <nav id="navbar">
+        <span onclick="showPage('page1')">Home</span>
+        <span onclick="showPage('page2')">Letter</span>
+        <span onclick="showPage('page3')">Memories</span>
+    </nav>
+
+    <section id="page1" class="page active">
+        <h1 class="main-heading">HAPPY ANNIVERSARY BABEE</h1>
+        
+        <div class="photo-grid">
+            <div class="photo-card" onclick="revealWord(this)">
+                <img src="photo1.jpg" alt="Memory 1">
+                <div class="overlay">Will</div>
+            </div>
+            <div class="photo-card" onclick="revealWord(this)">
+                <img src="photo2.jpg" alt="Memory 2">
+                <div class="overlay">You</div>
+            </div>
+            <div class="photo-card" onclick="revealWord(this)">
+                <img src="photo3.jpg" alt="Memory 3">
+                <div class="overlay">Be</div>
+            </div>
+            <div class="photo-card" onclick="revealWord(this)">
+                <img src="photo4.jpg" alt="Memory 4">
+                <div class="overlay">With</div>
+            </div>
+            <div class="photo-card" onclick="revealWord(this)">
+                <img src="photo5.jpg" alt="Memory 5">
+                <div class="overlay">Me</div>
+            </div>
+            <div class="photo-card" onclick="revealWord(this)">
+                <img src="photo6.jpg" alt="Memory 6">
+                <div class="overlay">Forever?</div>
+            </div>
+        </div>
+
+        <div id="proposal-buttons" class="hidden-btn">
+            <button id="yesBtn" class="btn-cute" onclick="showPage('page2')">YES!</button>
+            <button id="noBtn" class="btn-cute" onclick="moveNo()">NO</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="letter-container">
+            <div class="paper">
+                <h2>আমার প্রিয়,</h2>
+                <p id="letter-text">
+                    so 1 year complete, 😌 jani na ki kore eto taratari kete gelo, mone hochche je eii toh sedin tui asli amar bari saraswati pujo te 1st chumu kheli, tarpor ecopark then onek onek memories eto valo vbe amr bday, eto best ekta pujo just sera keteche re amar 2025 and thank you re amar life a asar jonno and amk etto valo rakhar jonno🙃❤️, my dream girl🥺❤️, love you reeee, amk etto valobasis tui🙃❤️, 
+                    sarajibon ei vbe e amk agle rakhis re babee🥺❤️<br><br><br>your hubby
+                </p>
+                <button class="btn-cute letter-btn" onclick="showPage('page3')">View Memories</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="memories-container">
+            <div class="center-love">
+                <div class="heart"></div>
+                <p>Our 2025</p>
+            </div>
+            <div class="memory-circle" style="--i:1" onclick="showNote('1st chumu')">pic 1</div>
+            <div class="memory-circle" style="--i:2" onclick="showNote('1st sarswati pujo')">Pic 2</div>
+            <div class="memory-circle" style="--i:3" onclick="showNote('1st valentines day')">Pic 3</div>
+            <div class="memory-circle" style="--i:4" onclick="showNote('1st rabindra sarobor')">Pic 4</div>
+            <div class="memory-circle" style="--i:5" onclick="showNote('best pujo')">Pic 5</div>
+            <div class="memory-circle" style="--i:6" onclick="showNote('best birthday of me')">Pic 6</div>
+            <div class="memory-circle" style="--i:7" onclick="showNote('most fav pic')">Pic 7</div>
+            <div class="memory-circle" style="--i:8" onclick="showNote('my love')">Pic 8</div>
+            <div class="memory-circle" style="--i:9" onclick="showNote('1st cafee date')">Pic 9</div>
+            <div class="memory-circle" style="--i:10" onclick="showNote('plese be with me forever')">Pic 10</div>
+        </div>
+        <div id="memory-note">ফটোতে ক্লিক করো...</div>
+        <button class="btn-cute back-home" onclick="showPage('page1')">Back to Home</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff0f5;
+    color: #d63384;
+}
+
+/* Nav styles */
+#navbar {
+    position: fixed;
+    top: 20px; right: 30px;
+    z-index: 1000;
+}
+#navbar span {
+    margin-left: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #ff1493;
+}
+
+/* Page Control */
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 100px 20px 40px;
+    box-sizing: border-box;
+    text-align: center;
+    animation: slideIn 0.8s ease-out;
+}
+.active { display: block; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page 1 Styles */
+.main-heading {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 40px;
+    color: #ff1493;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.photo-card {
+    position: relative;
+    aspect-ratio: 1/1;
+    border: 4px solid white;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.photo-card img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 20, 147, 0.9);
+    color: white;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: bold;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.photo-card.revealed .overlay { opacity: 1; }
+
+.hidden-btn { visibility: hidden; margin-top: 40px; }
+.show-btn { visibility: visible; }
+
+.btn-cute {
+    background: #ff1493;
+    color: white; border: none;
+    padding: 12px 30px; border-radius: 25px;
+    font-size: 1.1rem; cursor: pointer;
+    margin: 10px; transition: 0.3s;
+}
+
+/* Page 2 - Letter */
+#page2 { background: #fdf5e6; }
+.paper {
+    background: white; max-width: 550px;
+    margin: 0 auto; padding: 40px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    text-align: left; line-height: 1.8;
+}
+
+/* Page 3 - Memories Circular */
+#page3 { background: #e0f7fa; }
+.memories-container {
+    position: relative; height: 400px; margin-top: 60px;
+}
+.heart {
+    width: 70px; height: 70px; background: red;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    animation: beat 1s infinite alternate;
+}
+.heart::before, .heart::after {
+    content: ""; width: 70px; height: 70px; background: red;
+    border-radius: 50%; position: absolute;
+}
+.heart::before { top: -35px; left: 0; }
+.heart::after { left: 35px; top: 0; }
+
+.memory-circle {
+    position: absolute; width: 65px; height: 65px;
+    background: white; border-radius: 50%;
+    top: 50%; left: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transform: translate(-50%, -50%) rotate(calc(var(--i) * 36deg)) translateY(-150px) rotate(calc(var(--i) * -36deg));
+    cursor: pointer; border: 2px solid #ff1493;
+}
+
+@keyframes beat { to { transform: translate(-50%, -50%) scale(1.1) rotate(-45deg); } }
+
+/* Fireworks */
+#fireworks { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; }
